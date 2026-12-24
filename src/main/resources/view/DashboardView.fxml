@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.school.controller.DashboardController">
+    <top>
+        <VBox spacing="15" styleClass="toolbar">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label fx:id="titleLabel" text="📊 Tableau de bord - Classement des étudiants" style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+            <HBox fx:id="filtersBox" spacing="15" alignment="CENTER_LEFT">
+                <Label text="🎯 Filière :" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                <TextField fx:id="filiereFilterField" promptText="ex: GINF" prefWidth="150" styleClass="search-field"/>
+                <Button text="Filtrer" onAction="#onFilter" styleClass="primary-button"/>
+                <Button text="Réinitialiser" onAction="#onReset" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label fx:id="classementLabel" text="🏆 Classement général" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1e293b; -fx-padding: 0 0 10 0;"/>
+            <TableView fx:id="classementTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRang" text="Rang" prefWidth="80"/>
+                    <TableColumn fx:id="colEtudiant" text="Étudiant" prefWidth="350"/>
+                    <TableColumn fx:id="colFiliere" text="Filière" prefWidth="300"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="detailsLabel" text="📋 Détails des notes" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1e293b; -fx-padding: 20 0 10 0;"/>
+            <TableView fx:id="studentNotesTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colModule" text="Module" prefWidth="200"/>
+                    <TableColumn fx:id="colProf" text="Professeur" prefWidth="200"/>
+                    <TableColumn fx:id="colNote" text="Note" prefWidth="150"/>
+                    <TableColumn fx:id="colValidation" text="Validation" prefWidth="200"/>
+                </columns>
+            </TableView>
+            
+            <!-- Tableau pour les enseignants -->
+            <HBox spacing="15" alignment="CENTER_LEFT" fx:id="enseignantButtonsBox" visible="false" managed="false" style="-fx-padding: 0 0 10 0;">
+                <Label fx:id="enseignantTableLabel" text="📊 Notes des étudiants - Module de l'enseignant" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Réinitialiser" onAction="#onResetEnseignant" styleClass="primary-button"/>
+            </HBox>
+            <TableView fx:id="enseignantNotesTable" VBox.vgrow="ALWAYS" visible="false" managed="false">
+                <columns>
+                    <TableColumn fx:id="colEtudiantEnseignant" text="Étudiants" prefWidth="300"/>
+                    <TableColumn fx:id="colFiliereEnseignant" text="Filière" prefWidth="200"/>
+                    <TableColumn fx:id="colNoteEnseignant" text="Notes" prefWidth="150"/>
+                    <TableColumn fx:id="colValidationEnseignant" text="Validation" prefWidth="200"/>
+                </columns>
+            </TableView>
+            
+            <!-- Tableau pour les admins -->
+            <HBox spacing="15" alignment="CENTER_LEFT" fx:id="adminButtonsBox" visible="false" managed="false" style="-fx-padding: 0 0 10 0;">
+                <Label fx:id="adminTableLabel" text="📊 Notes de tous les étudiants - Tous les modules" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Réinitialiser" onAction="#onResetAdmin" styleClass="primary-button"/>
+            </HBox>
+            <TableView fx:id="adminNotesTable" VBox.vgrow="ALWAYS" visible="false" managed="false">
+                <columns>
+                    <TableColumn fx:id="colEtudiantAdmin" text="Étudiants" prefWidth="250"/>
+                    <TableColumn fx:id="colFiliereAdmin" text="Filière" prefWidth="150"/>
+                    <TableColumn fx:id="colNoteAdmin" text="Notes" prefWidth="120"/>
+                    <TableColumn fx:id="colValidationAdmin" text="Validation" prefWidth="180"/>
+                    <TableColumn fx:id="colActionsAdmin" text="Actions" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
+

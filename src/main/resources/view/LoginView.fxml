@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.school.controller.LoginController"
+            stylesheets="@styles.css" styleClass="login-container">
+    <center>
+        <VBox alignment="CENTER" spacing="0">
+            <VBox styleClass="login-card" alignment="CENTER" spacing="0">
+                <padding>
+                    <Insets top="50" right="60" bottom="50" left="60"/>
+                </padding>
+                
+                <!-- Logo/Title Section -->
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="🎓" style="-fx-font-size: 64px; -fx-padding: 0 0 10 0;"/>
+                    <Label text="Gestion d'École" styleClass="login-title"/>
+                    <Label text="Système de gestion académique" styleClass="login-subtitle"/>
+                </VBox>
+                
+                <!-- Form Section -->
+                <VBox spacing="20" style="-fx-padding: 40 0 0 0;">
+                    <VBox spacing="8">
+                        <Label text="Identifiant" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569; -fx-padding: 0 0 5 0;"/>
+                        <TextField fx:id="usernameField" promptText="Email ou 'admin'" prefWidth="350" prefHeight="44"/>
+                    </VBox>
+                    
+                    <VBox spacing="8">
+                        <Label text="Mot de passe" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569; -fx-padding: 0 0 5 0;"/>
+                        <PasswordField fx:id="passwordField" promptText="Entrez votre mot de passe" prefWidth="350" prefHeight="44"/>
+                    </VBox>
+                    
+                    <VBox spacing="0" style="-fx-padding: 10 0 0 0;">
+                        <Button fx:id="loginButton" text="Se connecter" onAction="#onLogin"
+                                styleClass="primary-button" prefWidth="350" prefHeight="48"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
+

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.school.controller.MainController"
+            stylesheets="@styles.css">
+    <top>
+        <HBox styleClass="app-header" spacing="20" alignment="CENTER_LEFT">
+            <VBox spacing="2">
+                <Text text="🎓 Gestion d'École" styleClass="app-title"/>
+                <Text text="Système de gestion académique" style="-fx-fill: rgba(255,255,255,0.85); -fx-font-size: 12px; -fx-font-weight: 400;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="logoutButton" text="Déconnexion" onAction="#onLogout" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="etudiantsTab" text="Étudiants">
+                    <content>
+                        <fx:include source="EtudiantsView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="enseignantsTab" text="Enseignants">
+                    <content>
+                        <fx:include source="EnseignantsView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="modulesTab" text="Modules">
+                    <content>
+                        <fx:include source="ModulesView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="notesTab" text="Notes">
+                    <content>
+                        <fx:include source="NotesView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="moyennesTab" text="Moyennes">
+                    <content>
+                        <fx:include source="MoyennesView.fxml"/>
+                    </content>
+                </Tab>
+                <Tab fx:id="dashboardTab" text="Tableau de bord">
+                    <content>
+                        <fx:include source="DashboardView.fxml"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
+
+

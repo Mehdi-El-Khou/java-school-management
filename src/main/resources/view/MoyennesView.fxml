@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.school.controller.MoyenneController">
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            <Label fx:id="titleLabel" text="📊 Ma Moyenne Générale" style="-fx-font-size: 28px; -fx-font-weight: 700; -fx-text-fill: #1e293b; -fx-padding: 0 0 30 0;"/>
+            
+            <VBox spacing="15" alignment="CENTER" styleClass="card" style="-fx-padding: 50;">
+                <Label fx:id="etudiantLabel" text="" style="-fx-font-size: 20px; -fx-text-fill: #1e3c72; -fx-font-weight: 700;"/>
+                <Label text="Moyenne générale" style="-fx-font-size: 16px; -fx-text-fill: #64748b; -fx-font-weight: 500;"/>
+                <Label fx:id="moyenneLabel" text="-" style="-fx-font-size: 56px; -fx-font-weight: 700; -fx-text-fill: #1e3c72;"/>
+            </VBox>
+            
+            <Label fx:id="infoLabel" text="" style="-fx-font-size: 14px; -fx-text-fill: #64748b; -fx-font-weight: 500;"/>
+            
+            <VBox fx:id="tableContainer" spacing="15" visible="false" managed="false" style="-fx-padding: 20 0 0 0;">
+                <Label text="📋 Moyennes par étudiant" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                <TableView fx:id="etudiantsTable" prefHeight="400">
+                    <columns>
+                        <TableColumn fx:id="colNomEtudiant" text="Nom" prefWidth="200"/>
+                        <TableColumn fx:id="colPrenomEtudiant" text="Prénom" prefWidth="200"/>
+                        <TableColumn fx:id="colFiliereEtudiant" text="Filière" prefWidth="150"/>
+                        <TableColumn fx:id="colMoyenneEtudiant" text="Moyenne générale" prefWidth="200"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
+
